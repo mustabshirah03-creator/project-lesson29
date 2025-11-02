@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Async and Await Example</title>
+</head>
+<body>
+  <h2>Async and Await Example</h2>
+
+  <script>
+    function calculate(a, b) {
+      return new Promise((resolve) => {
+        setTimeout(() => {
+          resolve(a + b);
+        }, 2000);
+      });
+    }
+
+    async function showResult() {
+      document.write("Calculating... please wait.<br><br>");
+      const result = await calculate(10, 20);
+      document.write("Calculation done!<br>");
+      document.write("The result is: " + result + "<br>");
+    }
+    
+    document.write("Starting...<br>");
+    showResult();
+  </script>
+</body>
+</html>
